@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TNT Operations Dashboard — W19</title>
+    <meta name="description" content="Dashboard phân tích kết quả vận hành vùng TNT tuần W19 (20-26/04/2026)">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <span>TNT Ops</span>
+            </div>
+            <nav>
+                <a href="#" class="nav-item active" data-section="overview"><i data-lucide="layout-dashboard"></i><span>Tổng quan</span></a>
+                <a href="#" class="nav-item" data-section="returns"><i data-lucide="package-x"></i><span>Trả hàng</span></a>
+                <a href="#" class="nav-item" data-section="backlog"><i data-lucide="clock"></i><span>Backlog</span></a>
+                <a href="#" class="nav-item" data-section="aging"><i data-lucide="timer"></i><span>Aging</span></a>
+                <a href="#" class="nav-item" data-section="rotlc"><i data-lucide="wifi-off"></i><span>Rớt LC</span></a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">GĐV</div>
+                <div class="user-info">
+                    <p class="name">Giám Đốc Vùng</p>
+                    <p class="role">TNT Region</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="greeting">
+                    <button class="sidebar-toggle" id="sidebarToggle"><i data-lucide="menu"></i></button>
+                    <div>
+                        <h1>Vùng TNT — Tuần W19</h1>
+                        <p id="current-date">20–26/04/2026</p>
+                    </div>
+                </div>
+                <div class="actions">
+                    <div class="week-selector">
+                        <button class="btn-icon" id="prevWeek"><i data-lucide="chevron-left"></i></button>
+                        <span class="week-label">W19</span>
+                        <button class="btn-icon" id="nextWeek"><i data-lucide="chevron-right"></i></button>
+                    </div>
+                    <button class="btn-icon" id="notifBtn"><i data-lucide="bell"></i><span class="notif-dot"></span></button>
+                </div>
+            </header>
+
+            <!-- Alert Banner -->
+            <div class="priority-banner alert-critical" id="alertBanner">
+                <div class="banner-content">
+                    <div class="banner-icon pulse-icon"><i data-lucide="alert-triangle"></i></div>
+                    <div class="banner-text">
+                        <h3>4 Vấn đề cấp bách cần xử lý</h3>
+                        <p>Backlog Giao >24h tăng mạnh · SME COD BC 77 KĐT vượt 31% · Rớt LC Bùi Việt Đức 1.200 đơn · Trả Shop tăng 33%</p>
+                    </div>
+                </div>
+                <button class="banner-close" id="closeBanner"><i data-lucide="x"></i></button>
+            </div>
+
+            <!-- ===== SECTION: OVERVIEW ===== -->
+            <div class="section-content active" id="section-overview">
+                <!-- KPI Summary Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card" id="kpi-return">
+                        <div class="kpi-icon-wrap danger"><i data-lucide="package-x"></i></div>
+                        <div class="kpi-info">
+                            <p class="kpi-label">Trả hàng Total</p>
+                            <p class="kpi-value">7.77%</p>
+                            <span class="kpi-trend up"><i data-lucide="trending-up"></i> +0.48%</span>
+                        </div>
+                        <div class="kpi-spark" id="sparkReturn"></div>
+                    </div>
+                    <div class="kpi-card" id="kpi-sme">
+                        <div class="kpi-icon-wrap warning"><i data-lucide="store"></i></div>
+                        <div class="kpi-info">
+                            <p class="kpi-label">SME COD</p>
+                            <p class="kpi-value">11.65%</p>
+                            <span class="kpi-trend up"><i data-lucide="trending-up"></i> +0.72%</span>
+                        </div>
+                        <div class="kpi-spark" id="sparkSME"></div>
+                    </div>
+                    <div class="kpi-card" id="kpi-tts">
+                        <div class="kpi-icon-wrap success"><i data-lucide="truck"></i></div>
+                        <div class="kpi-info">
+                            <p class="kpi-label">TTS</p>
+                            <p class="kpi-value">5.59%</p>
+                            <span class="kpi-trend up"><i data-lucide="trending-up"></i> +0.45%</span>
+                        </div>
+                        <div class="kpi-spark" id="sparkTTS"></div>
+                    </div>
+                    <div class="kpi-card" id="kpi-opr">
+                        <div class="kpi-icon-wrap accent"><i data-lucide="zap"></i></div>
+                        <div class="kpi-info">
+                            <p class="kpi-label">OPR Vùng</p>
+                            <p class="kpi-value">71.62%</p>
+                            <span class="kpi-trend down good"><i data-lucide="trending-up"></i> +19.6pp</span>
+                        </div>
+                        <div class="kpi-spark" id="sparkOPR"></div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-row">
+                    <section class="card chart-card wide">
+                        <div class="card-header">
+                            <h2><i data-lucide="bar-chart-3"></i> Tỷ lệ trả hàng theo AM</h2>
+                            <div class="legend-group">
+                                <span class="legend-item"><span class="dot accent"></span>W18</span>
+                                <span class="legend-item"><span class="dot muted"></span>W17</span>
+                            </div>
+                        </div>
+                        <div class="chart-wrap"><canvas id="chartAM"></canvas></div>
+                    </section>
+                    <section class="card chart-card">
+                        <div class="card-header">
+                            <h2><i data-lucide="pie-chart"></i> Nguyên nhân trả hàng</h2>
+                        </div>
+                        <div class="chart-wrap square"><canvas id="chartReasons"></canvas></div>
+                    </section>
+                </div>
+
+                <!-- AM Performance Table + Alerts -->
+                <div class="dual-row">
+                    <section class="card table-card">
+                        <div class="card-header">
+                            <h2><i data-lucide="users"></i> Hiệu suất AM — W18</h2>
+                            <span class="badge">14 AM</span>
+                        </div>
+                        <div class="table-scroll">
+                            <table id="amTable">
+                                <thead>
+                                    <tr>
+                                        <th>AM</th>
+                                        <th>Total %</th>
+                                        <th>ΔW-1</th>
+                                        <th>Đánh giá</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="card alerts-card">
+                        <div class="card-header">
+                            <h2><i data-lucide="alert-circle"></i> Cảnh báo nóng</h2>
+                            <span class="badge danger">4</span>
+                        </div>
+                        <div class="alert-list" id="alertList"></div>
+                    </section>
+                </div>
+
+                <!-- Highlights Row -->
+                <div class="highlights-row">
+                    <section class="card highlight-card positive">
+                        <div class="highlight-header">
+                            <i data-lucide="sparkles"></i>
+                            <h3>Điểm sáng</h3>
+                        </div>
+                        <ul class="highlight-list">
+                            <li><strong>OPR vùng tăng vọt</strong> 51.1% → 71.62% (+20pp)</li>
+                            <li><strong>Aging tổng giảm 19%</strong> 11.056 → 8.940 đơn</li>
+                            <li><strong>10/15 AM</strong> giảm trả hàng TTS so W-1</li>
+                            <li><strong>Nguyễn Văn Giáp</strong> duy trì tỷ lệ thấp nhất ~4.8%</li>
+                            <li><strong>Nguyễn Tài Khánh</strong> giảm mạnh nhất ▼1.98%</li>
+                            <li><strong>Backlog Trả >36h</strong> cải thiện bền vững 2 tuần</li>
+                        </ul>
+                    </section>
+                    <section class="card highlight-card negative">
+                        <div class="highlight-header">
+                            <i data-lucide="flame"></i>
+                            <h3>Cần xử lý ngay</h3>
+                        </div>
+                        <ul class="highlight-list">
+                            <li><strong>Backlog Giao >24h:</strong> 337 đơn CN — Phạm Tiến Bình bùng 180 đơn</li>
+                            <li><strong>SME COD BC 77 KĐT:</strong> 31.78% — gấp 3x trung bình</li>
+                            <li><strong>Rớt LC Bùi Việt Đức:</strong> 1.200 đơn — 24% tổng vùng</li>
+                            <li><strong>Trả Shop tăng 33%:</strong> Phạm Hoài Linh 0→84 đơn/5 ngày</li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+
+            <!-- ===== SECTION: RETURNS ===== -->
+            <div class="section-content" id="section-returns">
+                <h2 class="section-title"><i data-lucide="package-x"></i> Phân tích Trả hàng chi tiết</h2>
+
+                <div class="charts-row">
+                    <section class="card chart-card wide">
+                        <div class="card-header">
+                            <h2><i data-lucide="line-chart"></i> Xu hướng trả hàng 7 ngày — Top 10 BC</h2>
+                        </div>
+                        <div class="chart-wrap"><canvas id="chartTop10BC"></canvas></div>
+                    </section>
+                    <section class="card chart-card">
+                        <div class="card-header">
+                            <h2><i data-lucide="bar-chart-3"></i> SME COD theo BC</h2>
+                        </div>
+                        <div class="chart-wrap square"><canvas id="chartSMECOD"></canvas></div>
+                    </section>
+                </div>
+
+                <section class="card table-card full-width">
+                    <div class="card-header">
+                        <h2><i data-lucide="list"></i> Top 10 Bưu cục trả hàng cao nhất</h2>
+                    </div>
+                    <div class="table-scroll">
+                        <table id="top10Table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Bưu cục</th>
+                                    <th>Sun</th>
+                                    <th>Sat</th>
+                                    <th>Fri</th>
+                                    <th>Thu</th>
+                                    <th>Xu hướng</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ===== SECTION: BACKLOG ===== -->
+            <div class="section-content" id="section-backlog">
+                <h2 class="section-title"><i data-lucide="clock"></i> Backlog — Phân tích 3 nhóm</h2>
+
+                <div class="kpi-grid three">
+                    <div class="kpi-card mini danger-bg">
+                        <div class="kpi-info">
+                            <p class="kpi-label">Giao >24h (CN)</p>
+                            <p class="kpi-value">337</p>
+                            <span class="kpi-trend up">▲ Xấu đi</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card mini success-bg">
+                        <div class="kpi-info">
+                            <p class="kpi-label">Trả >36h (CN)</p>
+                            <p class="kpi-value">161</p>
+                            <span class="kpi-trend down good">▼ Cải thiện</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card mini warning-bg">
+                        <div class="kpi-info">
+                            <p class="kpi-label">Trả Shop >24h</p>
+                            <p class="kpi-value">+33%</p>
+                            <span class="kpi-trend up">▲ Tăng mạnh</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-row">
+                    <section class="card chart-card wide">
+                        <div class="card-header">
+                            <h2><i data-lucide="bar-chart-3"></i> Backlog Giao >24h theo AM</h2>
+                            <span class="badge danger">Xu hướng xấu</span>
+                        </div>
+                        <div class="chart-wrap"><canvas id="chartBacklogGiao"></canvas></div>
+                    </section>
+                    <section class="card chart-card">
+                        <div class="card-header">
+                            <h2><i data-lucide="bar-chart-3"></i> Backlog Trả >36h</h2>
+                            <span class="badge success">Cải thiện</span>
+                        </div>
+                        <div class="chart-wrap square"><canvas id="chartBacklogTra"></canvas></div>
+                    </section>
+                </div>
+
+                <section class="card table-card full-width">
+                    <div class="card-header">
+                        <h2><i data-lucide="alert-triangle"></i> AM cần theo dõi — Backlog Trả Shop >24h</h2>
+                        <span class="badge danger">Đáng lo nhất</span>
+                    </div>
+                    <div class="alert-list backlog-alerts">
+                        <div class="alert-item critical">
+                            <div class="alert-icon"><i data-lucide="user"></i></div>
+                            <div class="alert-body">
+                                <p class="alert-title">Phạm Hoài Linh</p>
+                                <p class="alert-desc">Từ 0 đơn ngày 20–21/04, tăng liên tục lên 24 → 56 → 84 đơn</p>
+                            </div>
+                            <span class="alert-badge">84 đơn</span>
+                        </div>
+                        <div class="alert-item warning">
+                            <div class="alert-icon"><i data-lucide="user"></i></div>
+                            <div class="alert-body">
+                                <p class="alert-title">Phạm Tiến Bình</p>
+                                <p class="alert-desc">Trả Shop duy trì 21–49 đơn suốt 7 ngày liên tiếp, TB 32 đơn</p>
+                            </div>
+                            <span class="alert-badge">~32 đơn/ngày</span>
+                        </div>
+                        <div class="alert-item warning">
+                            <div class="alert-icon"><i data-lucide="user"></i></div>
+                            <div class="alert-body">
+                                <p class="alert-title">Đặng Hồng Lĩnh</p>
+                                <p class="alert-desc">Bùng phát 66 đơn ngày 25/04, hồi phục về 5 ngày 26/04</p>
+                            </div>
+                            <span class="alert-badge">Peak 66</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ===== SECTION: AGING ===== -->
+            <div class="section-content" id="section-aging">
+                <h2 class="section-title"><i data-lucide="timer"></i> Phân tích Aging theo Bưu cục</h2>
+
+                <div class="kpi-grid two">
+                    <div class="kpi-card mini accent-bg">
+                        <div class="kpi-info">
+                            <p class="kpi-label">Tổng Aging T17</p>
+                            <p class="kpi-value">8,940</p>
+                            <span class="kpi-trend down good">▼19% so T16</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card mini">
+                        <div class="kpi-info">
+                            <p class="kpi-label">Tổng Aging T16</p>
+                            <p class="kpi-value">11,056</p>
+                            <span class="kpi-trend">Tuần trước</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-row">
+                    <section class="card chart-card wide">
+                        <div class="card-header">
+                            <h2><i data-lucide="bar-chart-3"></i> Aging theo Bưu cục — T16 vs T17</h2>
+                        </div>
+                        <div class="chart-wrap"><canvas id="chartAging"></canvas></div>
+                    </section>
+                    <section class="card chart-card">
+                        <div class="card-header">
+                            <h2><i data-lucide="pie-chart"></i> Phân nhóm Aging</h2>
+                        </div>
+                        <div class="chart-wrap square"><canvas id="chartAgingGroups"></canvas></div>
+                    </section>
+                </div>
+
+                <section class="card table-card full-width">
+                    <div class="card-header">
+                        <h2><i data-lucide="layers"></i> Phân nhóm chi tiết</h2>
+                    </div>
+                    <div class="aging-groups">
+                        <div class="aging-group critical">
+                            <h4><span class="group-dot critical"></span> NHÓM NGHIÊM TRỌNG</h4>
+                            <ul>
+                                <li><strong>BC 362 Quốc Lộ 6 – Hòa Bình</strong> · 1.921 đơn (18,8%)</li>
+                                <li><strong>BC TĐC Đường DT310 – Vĩnh Phúc</strong> · 1.716 đơn (16,8%)</li>
+                                <li><strong>BC Thôn Làng Mạ – Vĩnh Phúc</strong> · 1.344 đơn (13,1%)</li>
+                            </ul>
+                        </div>
+                        <div class="aging-group improve">
+                            <h4><span class="group-dot improve"></span> NHÓM CẢI THIỆN</h4>
+                            <ul>
+                                <li><strong>BC 77 KĐT Yết Kiêu – Hà Nam</strong> · 1.794 đơn (17,5%) – Cải thiện tốt</li>
+                                <li><strong>BC Xã Nhật Tựu – Hà Nam</strong> · 999 đơn (9,8%) – Giảm mạnh từ 3.243</li>
+                                <li><strong>BC 38 Lê Quý Đôn – Hà Nam</strong> · 325 đơn (3,2%)</li>
+                                <li><strong>BC Quốc Lộ 12B – Hòa Bình</strong> · 112 đơn (1,1%)</li>
+                            </ul>
+                        </div>
+                        <div class="aging-group spike">
+                            <h4><span class="group-dot spike"></span> NHÓM ĐỘT BIẾN</h4>
+                            <ul>
+                                <li><strong>BC Phố Bưởi – Hòa Bình</strong> · 352 đơn (3,4%) – Bùng phát +264 đơn</li>
+                                <li><strong>BC 85 Nguyễn Tất Thành – Vĩnh Phúc</strong> · 294 đơn (2,9%) – Mới</li>
+                                <li><strong>BC Thắng Lợi – Bình Xuyên</strong> · 83 đơn (0,8%) – Mới</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ===== SECTION: ROT LC ===== -->
+            <div class="section-content" id="section-rotlc">
+                <h2 class="section-title"><i data-lucide="wifi-off"></i> Rớt LC & OPR</h2>
+
+                <div class="kpi-grid three">
+                    <div class="kpi-card mini danger-bg">
+                        <div class="kpi-info">
+                            <p class="kpi-label">Tổng Rớt LC</p>
+                            <p class="kpi-value">5,004</p>
+                            <span class="kpi-trend">đơn hàng</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card mini warning-bg">
+                        <div class="kpi-info">
+                            <p class="kpi-label">Rớt LC TTS</p>
+                            <p class="kpi-value">956</p>
+                            <span class="kpi-trend">19.1%</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card mini accent-bg">
+                        <div class="kpi-info">
+                            <p class="kpi-label">OPR Vùng</p>
+                            <p class="kpi-value">71.62%</p>
+                            <span class="kpi-trend down good">▲ Từ 51.1%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-row">
+                    <section class="card chart-card wide">
+                        <div class="card-header">
+                            <h2><i data-lucide="bar-chart-3"></i> Rớt LC theo AM</h2>
+                        </div>
+                        <div class="chart-wrap"><canvas id="chartRotLC"></canvas></div>
+                    </section>
+                    <section class="card chart-card">
+                        <div class="card-header">
+                            <h2><i data-lucide="activity"></i> OPR theo AM</h2>
+                        </div>
+                        <div class="chart-wrap square"><canvas id="chartOPR"></canvas></div>
+                    </section>
+                </div>
+
+                <section class="card table-card full-width">
+                    <div class="card-header">
+                        <h2><i data-lucide="list"></i> Chi tiết Rớt LC theo AM</h2>
+                    </div>
+                    <div class="table-scroll">
+                        <table id="rotLCTable">
+                            <thead>
+                                <tr>
+                                    <th>AM</th>
+                                    <th>LC Total</th>
+                                    <th>TTS</th>
+                                    <th>Không TTS</th>
+                                    <th>OPR</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
